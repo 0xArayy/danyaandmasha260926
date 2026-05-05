@@ -1702,13 +1702,23 @@
     .sm-thanks .sm-lead-image {
       margin: 30px auto 0;
       width: 260px;
+      height: auto;
+      left: 0;
+      transform: none;
     }
-    .sm-thanks .sm-lead-image img { width: 100%; height: auto; }
+    .sm-thanks .sm-lead-image img { width: 100%; height: auto; object-fit: initial; }
     .sm-thanks .sm-main_text {
       text-align: center;
       color: var(--clr-base);
       max-width: 65%;
       margin: 10px auto 0;
+    }
+    .sm-thanks__flower-link {
+      font-family: var(--title-font-family);
+      font-size: 1.25em;
+      color: #e8537a;
+      text-decoration: underline;
+      letter-spacing: -0.03em;
     }
     .sm-thanks .sm-modal-close {
       position: fixed;
@@ -1887,7 +1897,7 @@
             <div class="sm-email-back-container">
               <div class="sm-email-back back-1"></div>
               <div class="sm-email-back back-2">
-                <div class="sm-text">Если вы сейчас читаете этот текст, значит совсем скоро вы увидите одного из нас в свадебном платье, и думаем, что вы догадываетесь, кого именно :)</div>
+                <div class="sm-text">Если ты сейчас читаешь этот текст, значит совсем скоро ты увидишь одного из нас в свадебном платье, и думаем, ты догадываешься, кого именно :)</div>
               </div>
               <div class="sm-email-back back-3"></div>
             </div>
@@ -1987,7 +1997,7 @@
             </h2>
           </div>
           <div class="sm-text item-animation item-atop">
-            <span>Мы очень ждём и готовимся к нашему незабываемому дню! Поддержите нас Вашими улыбками и объятиями, а также красивыми нарядами в палитре мероприятия</span>
+            <span>Мы очень ждём и готовимся к нашему незабываемому дню! Поддержи нас своей улыбкой и объятиями, а также красивым нарядом в палитре мероприятия</span>
           </div>
           <div class="sm-dress-code__colors">
             <div class="sm_colors"><div style="background:#3C0008"></div></div>
@@ -2249,6 +2259,10 @@
               </div>
             </div>
 
+            <div class="sm-form__block" style="text-align:center; padding: 10px 0 4px;">
+              <a href="https://bloomles.ru/product/mariya-daniil/" target="_blank" class="sm-thanks__flower-link">нажми сюда, чтобы пополнить депозит цветочной подписки❤️</a>
+            </div>
+
             <div class="sm-form__block">
               <div class="sm-form__block__title">Пожелания</div>
               <textarea class="sm-form__textarea" name="wishes" placeholder="Ваши пожелания..."></textarea>
@@ -2267,7 +2281,7 @@
     <section class="sm-section-decor-line item-animation sm-footer" data-jsscroll>
       <div class="sm-container">
         <div class="sm-footer-container">
-          <div class="sm-title item-animation item-atop">Ждем вас!</div>
+          <div class="sm-title item-animation item-atop">Ждем тебя!</div>
           <div class="sm-text item-animation item-atop">С любовью</div>
           <div class="sm-footer__names sm-title-font">
             <div class="item-animation item-aright"><span>Шарик</span></div>
@@ -2297,13 +2311,8 @@
       <div class="sm-lead-image item-animation item-atop">
         <img src="./dependency_files/IMG_0680.JPG" alt="">
       </div>
-      <div class="sm-lead_bottom-container">
-        <div class="sm-lead_text-container">
-          <div class="sm-lead-date sm-title-font">
-            <span class="sm-lead-date-section">26</span>/<span class="sm-lead-date-section">09</span>/<span class="sm-lead-date-section">26</span>
-          </div>
-          <div class="sm-main_text">Каждая история любви прекрасна, но наша - моя любимая!</div>
-        </div>
+      <div class="sm-main_text" style="margin-top:20px;">
+        <a href="https://bloomles.ru/product/mariya-daniil/" target="_blank" class="sm-thanks__flower-link">нажми сюда, чтобы пополнить депозит цветочной подписки❤️</a>
       </div>
     </div>
   </div>
