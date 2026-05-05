@@ -2484,14 +2484,15 @@
       var allergyVal = form.querySelector('[name="allergy"]:checked');
       var allergy = allergyVal ? (allergyVal.value === 'yes' ? 'Да' : 'Нет') : '—';
       var allergyDetail = (form.querySelector('[name="allergy_detail"]').value || '').trim();
-      var children = form.querySelector('[name="children"]').value || '0';
+      var toastVal = form.querySelector('[name="toast"]:checked');
+      var toast = toastVal ? (toastVal.value === 'yes' ? 'Да' : 'Нет') : '—';
       var wishes = (form.querySelector('[name="wishes"]').value || '').trim() || '—';
 
       var text = '🎊 Новый ответ на приглашение!\n\n'
         + '👤 Имя: ' + name + '\n'
         + '📅 Присутствие: ' + choice + '\n'
         + '🍽 Аллергия: ' + allergy + (allergyDetail ? ' — ' + allergyDetail : '') + '\n'
-        + '👶 Дети: ' + children + '\n'
+        + '🥂 Тост: ' + toast + '\n'
         + '💌 Пожелания: ' + wishes;
 
       var origText = submitBtn.textContent;
