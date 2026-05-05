@@ -43,7 +43,7 @@
 
     /* ===================== RESET ===================== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: var(--text-font-family);
       color: var(--text-clr-1);
@@ -167,7 +167,9 @@
 
     /* ===================== BUTTON ===================== */
     .sm-btn {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       font-size: 12px;
       letter-spacing: -0.05em;
@@ -177,7 +179,7 @@
       margin: 0 auto;
       width: fit-content;
       height: 37px;
-      line-height: 31px;
+      line-height: 1;
       padding: 0 35px;
       clip-path: ellipse(50% 50% at 50% 50%);
       border-radius: 50%;
@@ -236,9 +238,12 @@
       text-align: center;
       background: var(--section-bg);
     }
+    .sm-lead {
+      overflow: hidden;
+    }
     .sm-lead .sm-container {
       padding: 0;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .sm-lead-names {
@@ -307,9 +312,10 @@
     .sm-lead-image {
       display: block;
       position: relative;
-      width: 390px;
+      width: 100vw;
       height: 640px;
-      left: 0;
+      left: 50%;
+      transform: translateX(-50%);
     }
     .sm-lead-image img {
       display: block;
@@ -317,8 +323,8 @@
       top: 0; bottom: 0; left: 0; right: 0;
       margin: 0;
       width: 100%;
-      height: auto;
-      object-fit: initial;
+      height: 100%;
+      object-fit: cover;
     }
 
     @media (min-width: 501px) {
@@ -459,14 +465,17 @@
       position: relative;
       padding: 17px 50px;
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .sm-button_border {
       position: absolute;
       top: 0; left: 0;
       width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
-    .sm-button_border svg { width: 165px; }
-    @media (min-width: 501px) { .sm-button_border svg { width: auto; } }
+    .sm-button_border svg { width: 100%; height: 100%; }
 
     .sm-button-title {
       flex-shrink: 0;
@@ -1130,7 +1139,7 @@
       margin: 0 auto;
     }
     .sm-wishes .sm-title-resize-helper {
-      font-size: clamp(80px, 35vw, 172px);
+      font-size: clamp(40px, 20vw, 172px);
       height: fit-content;
       max-height: 2em;
     }
@@ -1173,6 +1182,15 @@
     @media (min-width: 501px) {
       .sm-wishes__content-slide { font-size: 18px; }
     }
+
+    .sm-wishes__content-slide a {
+      font-family: var(--title-font-family);
+      font-size: 1.25em;
+      color: #e8537a;
+      text-decoration: underline;
+      letter-spacing: -0.03em;
+    }
+    .sm-wishes__content-slide a:hover { color: #d63060; }
 
     .sm-wishes .sm-btn { margin-top: 35px; }
 
@@ -1548,6 +1566,7 @@
 
     .sm-footer .sm-text {
       margin-bottom: 0;
+      margin-top: 20px;
       line-height: 1.2;
       max-width: 240px;
       margin-left: auto;
@@ -1611,14 +1630,21 @@
 
     .sm-location__image .sm-img img {
       top: 0; left: 0;
-      width: 464px;
+      width: 100%;
       height: 282px;
       border-radius: 0;
       margin: 0 auto;
       position: relative;
       object-fit: cover;
-      max-width: inherit;
+      max-width: 464px;
       object-position: center center;
+      display: block;
+    }
+    @media (min-width: 501px) {
+      .sm-location__image .sm-img img {
+        width: 464px;
+        max-width: inherit;
+      }
     }
 
     /* ===================== MODAL ===================== */
@@ -1822,6 +1848,11 @@
           <div class="sm-helper item-animation item-atop">
             <div class="sm-helper-button">
               <div class="sm-button_container">
+                <div class="sm-button_border">
+                  <svg width="210" height="47" viewBox="0 0 210 47" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                    <path d="M105 0.634766C133.963 0.634766 160.164 3.26318 179.107 7.50293C188.584 9.62392 196.21 12.1408 201.451 14.9141C204.072 16.3011 206.067 17.7362 207.398 19.1924C208.727 20.645 209.365 22.0832 209.365 23.5C209.365 24.9168 208.727 26.355 207.398 27.8076C206.067 29.2638 204.072 30.6989 201.451 32.0859C196.21 34.8592 188.584 37.3761 179.107 39.4971C160.164 43.7368 133.963 46.3652 105 46.3652C76.0374 46.3652 49.8362 43.7368 30.8926 39.4971C21.4158 37.3761 13.79 34.8592 8.54883 32.0859C5.92764 30.6989 3.93298 29.2638 2.60156 27.8076C1.27345 26.355 0.634766 24.9168 0.634766 23.5C0.634766 22.0832 1.27345 20.645 2.60156 19.1924C3.93298 17.7362 5.92764 16.3011 8.54883 14.9141C13.79 12.1408 21.4158 9.62392 30.8926 7.50293C49.8362 3.26318 76.0374 0.634766 105 0.634766Z" stroke="#A2060E" stroke-width="1.27027"/>
+                  </svg>
+                </div>
                 <div class="sm-button-title">листайте вниз</div>
                 <div class="sm-button-ico">
                   <svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
@@ -1829,9 +1860,9 @@
                   </svg>
                 </div>
               </div>
-              <div class="sm-button_border">
+              <div class="sm-button_border" style="display:none">
                 <svg width="210" height="47" viewBox="0 0 210 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M105 0.634766C133.963 0.634766 160.164 3.26318 179.107 7.50293C188.584 9.62392 196.21 12.1408 201.451 14.9141C204.072 16.3011 206.067 17.7362 207.398 19.1924C208.727 20.645 209.365 22.0832 209.365 23.5C209.365 24.9168 208.727 26.355 207.398 27.8076C206.067 29.2638 204.072 30.6989 201.451 32.0859C196.21 34.8592 188.584 37.3761 179.107 39.4971C160.164 43.7368 133.963 46.3652 105 46.3652C76.0374 46.3652 49.8362 43.7368 30.8926 39.4971C21.4158 37.3761 13.79 34.8592 8.54883 32.0859C5.92764 30.6989 3.93298 29.2638 2.60156 27.8076C1.27345 26.355 0.634766 24.9168 0.634766 23.5C0.634766 22.0832 1.27345 20.645 2.60156 19.1924C3.93298 17.7362 5.92764 16.3011 8.54883 14.9141C13.79 12.1408 21.4158 9.62392 30.8926 7.50293C49.8362 3.26318 76.0374 0.634766 105 0.634766Z" stroke="#A2060E" stroke-width="1.27027"/>
+                  <path d="..." stroke="#A2060E" stroke-width="1.27027"/>
                 </svg>
               </div>
             </div>
@@ -1928,7 +1959,7 @@
     <section class="sm-section-decor-line item-animation sm-location" data-jsscroll>
       <div class="sm-container">
         <div class="sm-title_wrap">
-          <h2 class="sm-title item-animation item-atop" style="font-size:64px;">
+          <h2 class="sm-title item-animation item-atop" style="font-size:clamp(28px, 9vw, 64px);">
             <span>Место проведения</span>
           </h2>
           <div class="sm-text item-animation item-atop">
@@ -2072,6 +2103,9 @@
               </div>
               <div class="sm-wishes__content-item">
                 <div class="sm-wishes__content-slide">Будем очень признательны, если Вы воздержитесь от криков «Горько». Ведь поцелуй – это знак выражения чувств, и он не может быть по заказу.</div>
+              </div>
+              <div class="sm-wishes__content-item">
+                <div class="sm-wishes__content-slide">Не ломайте голову над подарком. Ваши пожелания в конвертах помогут осуществить нашу заветную мечту.</div>
               </div>
             </div>
             <div class="sm-wishes__pagination-wrapper" id="wishes-navigation">
@@ -2560,6 +2594,9 @@
       transition: opacity 0.3s;
     }
     #music-btn:hover { opacity: 0.8; }
+    @media (max-width: 500px) {
+      #music-btn { bottom: 62px; }
+    }
   </style>
 
   <button id="music-btn" title="Включить музыку">♪</button>
